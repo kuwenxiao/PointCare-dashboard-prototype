@@ -497,7 +497,7 @@
           <div>
             <div class="label">Coverage retention rate</div>
             <div class="kpi-row"><span class="value md" id="v-ret"></span><span class="delta good" id="d-ret"></span></div>
-            <div class="card-sub">Renewed on time and never lapsed</div>
+            <div class="card-sub">Renewed on time and never lapsed · monthly average for the selected period</div>
           </div>
           <button class="vt" type="button" aria-pressed="false">Table</button>
         </div>
@@ -523,7 +523,7 @@
           <div>
             <div class="label">Re-coverage rate, before vs. after</div>
             <div class="kpi-row"><span class="value md" id="v-recov"></span><span class="delta good" id="d-recov"></span></div>
-            <div class="card-sub">Lapsed patients who regained coverage within 90 days · industry average ≈14%</div>
+            <div class="card-sub">Lapsed patients who regained coverage within 90 days · monthly average for the selected period · industry average ≈14%</div>
           </div>
           <button class="vt" type="button" aria-pressed="false">Table</button>
         </div>
@@ -770,7 +770,7 @@
 </main>
 
 <footer>
-  Concept wireframe · all data illustrative and fictional · based on the draft "Clinic Platform Leadership Dashboard: Product Brief" (Nov 28, 2026). Not affiliated with or produced by Pointcare.
+  Concept wireframe · all data illustrative and fictional. Not affiliated with or produced by PointCare.
 </footer>
 
 <script>
@@ -1005,7 +1005,7 @@
     $('d-recov').textContent = `▲ ${(rcAvg / RECOV_BASE).toFixed(1)}× the 2024 rate`;
     const savedHrs = sum(sl(HOURS).map(h => BASE_HOURS - h));
     $('h-save').textContent = fmtInt(savedHrs);
-    $('h-save-detail').textContent = `≈ ${(savedHrs / (FTE_HOURS_PER_MONTH * n)).toFixed(1)} full-time staff · now 32 min per renewal, down from 90 in 2024`;
+    $('h-save-detail').textContent = `≈ ${(savedHrs / (FTE_HOURS_PER_MONTH * n)).toFixed(1)} full-time staff · now ${fmtInt(HOURS[m1])} staff hours a month on renewals, down from ${BASE_HOURS} in 2024`;
   }
 
   function updateExecCharts() {
@@ -1496,8 +1496,8 @@
     const lw = computeFunnel({}, wk1, wk1), pw = computeFunnel({}, Math.max(0, wk1 - 1), Math.max(0, wk1 - 1));
     const sL = pct(lw.signed, lw.reached), sP = pct(pw.signed, pw.reached);
     const cL = pct(lw.done, lw.signed), cP = pct(pw.done, pw.signed);
-    $('k-s-wk').innerHTML = `<span class="d neutral">${lastWkLabel()} ${sL}% </span>` + deltaHtml(sL - sP, ptsFmt, true);
-    $('k-c-wk').innerHTML = `<span class="d neutral">${lastWkLabel()} ${cL}% </span>` + deltaHtml(cL - cP, ptsFmt, true);
+    $('k-s-wk').innerHTML = `<span class="d neutral">${lastWkLabel()} ${sL}% · </span>` + deltaHtml(sL - sP, ptsFmt, true, " vs. prior week");
+    $('k-c-wk').innerHTML = `<span class="d neutral">${lastWkLabel()} ${cL}% · </span>` + deltaHtml(cL - cP, ptsFmt, true, " vs. prior week");
     const w = n => (f.reached ? (n / f.reached) * 100 : 0);
     const step = (label, n) => `<div class="f-step"><div class="f-label">${label}</div><div class="f-track"><div class="f-bar" style="width:${w(n)}%"></div></div><div class="f-val">${fmtInt(n)}</div></div>`;
     $('funnel').innerHTML =
@@ -1612,14 +1612,14 @@
     // Compare the range's final week with the week before it (even if that week is just outside the range).
     const prevWk = Math.max(0, wk1 - 1), fPrev = computeFunnel({ timing: -1, language: -1 }, prevWk, prevWk);
     const cNow = Math.round(weekly[nw - 1]), cPrev = Math.round(fPrev.signed ? (fPrev.done / fPrev.signed) * 100 : 0);
-    $('act-completion-d').innerHTML = `<span class="d neutral">${lastWkLabel()} ${cNow}% </span>` + deltaHtml(cNow - cPrev, ptsFmt, true);
+    $('act-completion-d').innerHTML = `<span class="d neutral">${lastWkLabel()} ${cNow}% · </span>` + deltaHtml(cNow - cPrev, ptsFmt, true, " vs. prior week");
     $('act-completion-s').innerHTML = sparkline(weekly, 150, 30);
 
     // Retroactive coverage recovered
     const retro = win(RETRO).map(v => v * share);
     const rt = Math.round(sum(retro)), rNow = Math.round(retro[nw - 1]), rPrev = Math.round(RETRO[prevWk] * share);
     $('retro-v').textContent = fmtInt(rt);
-    $('retro-d').innerHTML = `<span class="d neutral">${lastWkLabel()} ${rNow} </span>` + deltaHtml(rNow - rPrev, fmtInt, true);
+    $('retro-d').innerHTML = `<span class="d neutral">${lastWkLabel()} ${rNow} · </span>` + deltaHtml(rNow - rPrev, fmtInt, true, " vs. prior week");
     $('retro-s').innerHTML = sparkline(retro, 150, 30);
     $('retro-foot').textContent = `patients with coverage back-dated after renewal · about $${Math.round(rt * 0.74)}K the clinic can re-bill`;
 
