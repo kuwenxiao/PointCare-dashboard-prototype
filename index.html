@@ -249,23 +249,53 @@
   .reasons a { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1.5px solid var(--line-2); border-radius: 8px; padding: 7px 10px; font-size: 13px; color: inherit; text-decoration: none; }
   .reasons a:hover { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
   .reasons b { font-variant-numeric: tabular-nums; }
+  .reasons .r-sub { font-style: normal; color: var(--ink-3); font-size: 12px; }
   .backlog { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); font-size: 12.5px; color: var(--ink-2); flex-wrap: wrap; }
   .backlog .spark { margin: 0; }
   .backlog a { color: var(--maroon-data); font-weight: 600; }
 
-  .due-main { display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; margin-bottom: 10px; }
-  .due-main:hover .go { color: var(--maroon); }
-  .statusbar { display: flex; gap: 2px; height: 14px; margin-top: auto; flex: none; }
-  .statusbar a { display: block; min-width: 4px; }
-  .statusbar a:first-child { border-radius: 4px 0 0 4px; }
-  .statusbar a:last-child { border-radius: 0 4px 4px 0; }
-  .statusbar a:only-child { border-radius: 4px; }
-  .statusbar a:hover, .statusbar a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; position: relative; z-index: 1; }
+  .due-card { display: flex; flex-direction: column; }
+  .due-bars { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+  .dbr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
+  .dbr-name { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .dbr-name:hover { color: var(--maroon-data); text-decoration: underline; }
+  .dbr-counts { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 6px; }
+  .dbr-counts .dc { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
+  .dbr-counts .dc b { font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .dbr-counts .dc span { color: var(--ink-3); font-size: 12px; }
+  .dbr-counts .dc .sw { align-self: center; margin-right: 1px; }
+  .dbr-counts .dc.done .sw { background: var(--maroon-data); }
+  .dbr-counts .dc.open .sw { background: var(--maroon-light); }
+  .dbr-counts .dc:hover b { color: var(--maroon-data); text-decoration: underline; }
+  .dbr-scale { display: flex; align-items: center; gap: 8px; }
+  .dbr-bar { display: flex; gap: 2px; height: 18px; flex: none; }
+  .dbr-bar .seg { display: block; min-width: 3px; }
+  .dbr-bar .seg.done { background: var(--maroon-data); }
+  .dbr-bar .seg.open { background: var(--maroon-light); }
+  .dbr-bar .seg:first-child { border-radius: 4px 0 0 4px; }
+  .dbr-bar .seg:last-child { border-radius: 0 4px 4px 0; }
+  .dbr-bar .seg:only-child { border-radius: 4px; }
+  .dbr-bar .seg:hover, .dbr-bar .seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; position: relative; z-index: 1; }
+  .dbr-total { font-size: 13px; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dbr .wk { font-size: 12px; color: var(--ink-3); }
+  .due-foot { margin-top: auto; padding-top: 14px; }
+  .staff-soon { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border: 1.5px solid var(--warn); background: #FDF1EA; border-radius: 8px; color: #7A3412; text-decoration: none; font-size: 14px; }
+  .staff-soon b { font-size: 20px; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .staff-soon .ss-flag { font-size: 15px; }
+  .staff-soon .ss-go { margin-left: auto; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .staff-soon:hover, .staff-soon:focus-visible { box-shadow: inset 0 0 0 1px var(--warn); }
   .seg-tip { position: absolute; z-index: 50; transform: translate(-50%, -100%); background: #2A1D22; color: #fff; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; pointer-events: none; white-space: nowrap; }
 
   /* ---------- patient list page ---------- */
   .wl-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
   .wl-head .spacer { flex: 1; }
+  .wl-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--line-2); }
+  .wl-filters > label:not(.lf-check) { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+  .wl-filters select { border: 1.5px solid var(--line-2); border-radius: 8px; padding: 6px 26px 6px 10px; background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink); text-transform: none; letter-spacing: 0; min-width: 140px; }
+  .wl-filters select.on { border-color: var(--maroon); box-shadow: inset 0 0 0 1px var(--maroon); }
+  .wl-filters .lf-check { padding-bottom: 7px; }
+  .wl-filters #lf-clear { margin-bottom: 2px; }
+  .wl-filters #lf-clear:disabled { opacity: .45; cursor: default; }
   .search { border: 1.5px solid var(--line-2); border-radius: 999px; padding: 6px 14px; background: var(--surface); min-width: 220px; }
   .table-scroll { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 10px; }
   table.wl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
@@ -334,6 +364,8 @@
     .hero-figure { font-size: 84px; }
   }
   @media screen and (max-width: 640px) {
+    .wl-filters > label:not(.lf-check) { flex: 1 1 calc(50% - 6px); min-width: 0; }
+    .wl-filters select { min-width: 0; width: 100%; }
     main { padding: 16px; }
     .appbar { padding: 10px 16px; }
     .product, .clinic-switch, .stamp { display: none; }
@@ -424,9 +456,9 @@
         <span class="range-label">Show</span>
         <div class="range" role="group" aria-label="Time range for trends">
           <button type="button" data-range="3" aria-pressed="false">3 months</button>
-          <button type="button" data-range="6" aria-pressed="false">6 months</button>
+          <button type="button" data-range="6" aria-pressed="true">6 months</button>
           <button type="button" data-range="12" aria-pressed="false">12 months</button>
-          <button type="button" data-range="launch" aria-pressed="true">Since launch</button>
+          <button type="button" data-range="launch" aria-pressed="false">Since launch</button>
         </div>
       </div>
       <div class="row date-row" role="group" aria-label="Date range">
@@ -462,7 +494,7 @@
         <details class="method">
           <summary>How is this calculated?</summary>
           <ol>
-            <li><b>Protected patients:</b> every patient who renewed or re-enrolled their Medicaid coverage through PointCare (<span id="m-pts"></span>). These are the same patients counted as “Completed renewal” in the enrollment manager view over 12 months.</li>
+            <li><b>Protected patients:</b> every patient who renewed or re-enrolled their Medicaid coverage through PointCare (<span id="m-pts"></span>). These are the same patients counted as “Completed renewal” in the enrollment manager view with the time range set to Since launch.</li>
             <li><b>Protected revenue:</b> each month, every protected patient still covered × the clinic's average Medicaid revenue per covered patient-month (<span id="m-rate"></span>). A renewal counts in every month from when it happens onward: a January renewal is credited in January through November, including in a shorter time range that covers only some of those months.</li>
             <li><b>Spend:</b> PointCare subscription and implementation fees over the same months ($20K per month).</li>
             <li><b>Staff hours saved:</b> staff hours on renewals below the 2024 monthly average (620 hours). Shown beside the return, not counted in it.</li>
@@ -596,9 +628,9 @@
         <span class="range-label">Show</span>
         <div class="range" role="group" aria-label="Time range for trends">
           <button type="button" data-range="3" aria-pressed="false">3 months</button>
-          <button type="button" data-range="6" aria-pressed="false">6 months</button>
+          <button type="button" data-range="6" aria-pressed="true">6 months</button>
           <button type="button" data-range="12" aria-pressed="false">12 months</button>
-          <button type="button" data-range="launch" aria-pressed="true">Since launch</button>
+          <button type="button" data-range="launch" aria-pressed="false">Since launch</button>
         </div>
       </div>
       <div class="row date-row" role="group" aria-label="Date range">
@@ -664,14 +696,17 @@
       <aside class="note">Each count opens its own patient list page that can be exported, so the dashboard stays a dashboard, not a worklist.</aside>
     </div>
     <div class="grid">
-      <article class="card span-7">
-        <h3>Renewals due</h3>
-        <div class="card-sub">Medicaid renewal dates in the next 90 days · each bar shows where those patients stand</div>
-        <div class="due-row" id="due-row"></div>
-        <ul class="legend row" id="due-legend"></ul>
-        <div class="foot" style="margin-top:6px">Hover a bar segment for its count · click it to open that list</div>
+      <article class="card span-5 due-card">
+        <div class="card-head">
+          <div><h3>Renewals due</h3><div class="card-sub">Medicaid renewal dates in the next 90 days · done vs. still open</div></div>
+          <button class="vt" type="button" aria-pressed="false" id="due-vt">Table</button>
+        </div>
+        <ul class="legend row" style="margin-top:0"><li><i class="sw" style="background:var(--maroon-data)"></i>Done</li><li><i class="sw" style="background:var(--maroon-light)"></i>Still open</li></ul>
+        <div class="due-bars" id="due-row" role="group" aria-label="Renewals due by deadline: done vs. still open"></div>
+        <div class="chart-table" id="due-table" hidden></div>
+        <div class="foot due-foot">Bars share one scale · click a bar or a count to open that patient list</div>
       </article>
-      <article class="card span-5 staff-card">
+      <article class="card span-7 staff-card">
         <h3>Needs staff intervention</h3>
         <div class="card-sub">Automated outreach can't finish these: a person needs to step in</div>
         <div class="staff-top" style="margin-top:12px">
@@ -682,6 +717,7 @@
           </a>
           <ul class="reasons" id="reasons"></ul>
         </div>
+        <a class="staff-soon" id="staff-soon" href="#patients?staff=1&bucket=30"></a>
         <div class="backlog" id="backlog"></div>
       </article>
     </div>
@@ -743,6 +779,15 @@
     </div>
   </div>
   <article class="card">
+    <div class="wl-filters" role="group" aria-label="Filter patients">
+      <label>Renewal due<select id="lf-bucket"></select></label>
+      <label>Status<select id="lf-status"></select></label>
+      <label>Needs staff<select id="lf-staff"></select></label>
+      <label>Clinic site<select id="lf-site"></select></label>
+      <label>Language<select id="lf-lang"></select></label>
+      <label class="notes-toggle lf-check"><input type="checkbox" id="lf-new"> New since last visit</label>
+      <button class="btn sm" type="button" id="lf-clear">Clear filters</button>
+    </div>
     <div class="wl-head">
       <span class="muted" id="wl-count" aria-live="polite"></span>
       <label class="notes-toggle" id="done-wrap"><input type="checkbox" id="wl-done"> Include completed renewals</label>
@@ -1168,9 +1213,9 @@
     { key: '30', title: 'Renewals due in the next 30 days', range: 'next 30 days', min: 1, max: 30, n: 186, mix: [4, 14, 13, 31, 38], wk: -21 },
     { key: '60', title: 'Renewals due in 31–60 days', range: 'in 31–60 days', min: 31, max: 60, n: 362, mix: [18, 34, 7, 25, 16], wk: 38 },
     { key: '90', title: 'Renewals due in 61–90 days', range: 'in 61–90 days', min: 61, max: 90, n: 404, mix: [62, 24, 1, 8, 5], wk: 61 },
-    { key: 'lapsed', title: 'Recently lapsed', min: -30, max: -1, n: 19, mix: [0, 15, 45, 40, 0] }
+    { key: 'lapsed', title: 'Lapsed coverage (last 90 days)', min: -90, max: -1, n: 48, mix: [0, 15, 45, 40, 0] }
   ];
-  const REASONS = ['Recently lapsed', 'Non-responsive', 'Bad contact info'];
+  const REASONS = ['Lapsed coverage', 'Non-responsive', 'Bad contact info'];
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const fmtDate = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1189,7 +1234,7 @@
       const days = b.min + Math.floor(rand() * (b.max - b.min + 1));
       let status = weighted(b.mix.map((w, j) => [j, w]));
       let reason = null;
-      if (b.key === 'lapsed') reason = 'Recently lapsed';
+      if (b.key === 'lapsed') reason = 'Lapsed coverage';   // coverage ended in the last 90 days: still recoverable without a new application
       else if (status !== 4 && rand() < 0.05) { status = 0; reason = 'Bad contact info'; }
       else if (status === 2) reason = 'Non-responsive';
 
@@ -1249,33 +1294,39 @@
   const siteUnreach = () => (mgrState.site < 0 ? 1 : SITE_UNREACH[mgrState.site]);
 
   /* ---------------- manager dashboard: counts that open the list page ---------------- */
-  // Status bar inside each "Renewals due" card, most-progressed first; needs staff = can't be contacted or 2+ no response.
-  const BAR_GROUPS = [
-    { name: 'Done',               color: '#4A0A26',     match: p => p.status === DONE, q: 'status=5' },
-    { name: 'In progress',        color: C.maroon,      match: p => p.status === 4,    q: 'status=4' },
-    { name: 'Contacted once',     color: '#C06690',     match: p => p.status === 2,    q: 'status=2' },
-    { name: 'Waiting to contact', color: C.gray,        match: p => p.status === 0,    q: 'status=0' },
-    { name: 'Needs staff',        color: C.warn,        match: p => WARN_STATUSES.includes(p.status), q: 'staff=1' }
-  ];
+  // "Renewals due" cards show volume and progress only. Who needs a person (and how urgently) lives in the
+  // "Needs staff intervention" card, so each patient appears in one place.
   function renderDrillCards() {
-    $('due-row').innerHTML = BUCKETS.filter(b => b.key !== 'lapsed').map(b => {
+    // Done vs. still-open bars on one shared scale: length = how many are due, dark part = how many are done.
+    const DUE_NAMES = { 30: 'Next 30 days', 60: '31–60 days', 90: '61–90 days' };
+    const dueRows = BUCKETS.filter(b => b.key !== 'lapsed').map(b => {
       const inB = sitePatients().filter(p => p.bucket === b.key);
-      const open = inB.filter(p => p.status !== DONE).length;
-      const wk = Math.round(b.wk * siteShare());
-      const bar = BAR_GROUPS.map(g => ({ g, n: inB.filter(g.match).length })).filter(s => s.n).map(({ g, n }) =>
-        `<a href="#patients?bucket=${b.key}&${g.q}${siteQ()}" style="flex:${n};background:${g.color}" data-tip="${g.name}: ${fmtInt(n)}" aria-label="${g.name}: ${fmtInt(n)} patients"></a>`).join('');
-      return `<div class="drill">
-        <a class="due-main" href="#patients?bucket=${b.key}${siteQ()}">
-          <span class="go">View list →</span>
-          <span class="n">${fmtInt(inB.length)}</span>
-          <span class="l">due ${b.range}</span>
-          <span class="s"><b>${fmtInt(open)}</b> still open · ${pct(inB.length - open, inB.length)}% done</span>
-        </a>
-        <div class="statusbar" role="group" aria-label="Status of renewals due ${b.range}">${bar}</div>
-        <span class="wk">${wk < 0 ? '▼' : '▲'} ${Math.abs(wk)} open vs. last week</span>
+      const done = inB.filter(p => p.status === DONE).length;
+      return { b, name: DUE_NAMES[b.key], total: inB.length, done, open: inB.length - done, wk: Math.round(b.wk * siteShare()) };
+    });
+    const maxDue = Math.max(1, ...dueRows.map(r => r.total));
+    $('due-row').innerHTML = dueRows.map(r => {
+      const href = `#patients?bucket=${r.b.key}${siteQ()}`;
+      const doneHref = `#patients?bucket=${r.b.key}&status=${DONE}${siteQ()}`;
+      return `<div class="dbr">
+        <div class="dbr-top"><a class="dbr-name" href="${href}">${r.name}</a>
+          <span class="wk">${r.wk < 0 ? '▼' : '▲'} ${Math.abs(r.wk)} open vs. last week</span></div>
+        <div class="dbr-scale">
+          <div class="dbr-bar" style="width:calc((100% - 66px) * ${(r.total / maxDue).toFixed(3)})">
+            ${r.done ? `<a class="seg done" style="flex:${r.done}" href="#patients?bucket=${r.b.key}&status=${DONE}${siteQ()}" data-tip="Done: ${fmtInt(r.done)}" aria-label="${r.name}: ${fmtInt(r.done)} done"></a>` : ''}
+            ${r.open ? `<a class="seg open" style="flex:${r.open}" href="${href}" data-tip="Still open: ${fmtInt(r.open)}" aria-label="${r.name}: ${fmtInt(r.open)} still open"></a>` : ''}
+          </div>
+          <span class="dbr-total">${fmtInt(r.total)} due</span>
+        </div>
+        <div class="dbr-counts">
+          <a class="dc done" href="${doneHref}"><i class="sw"></i><b>${fmtInt(r.done)}</b> done <span>(${pct(r.done, r.total)}%)</span></a>
+          <a class="dc open" href="${href}"><i class="sw"></i><b>${fmtInt(r.open)}</b> still open <span>(${100 - pct(r.done, r.total)}%)</span></a>
+        </div>
       </div>`;
     }).join('');
-    $('due-legend').innerHTML = BAR_GROUPS.map(g => `<li><i class="sw" style="background:${g.color}"></i>${g.name}</li>`).join('');
+    $('due-table').innerHTML = '<table class="mini"><thead><tr><th></th><th>Due</th><th>Done</th><th>Still open</th><th>% done</th></tr></thead><tbody>' +
+      dueRows.map(r => `<tr><th>${r.name}</th><td>${fmtInt(r.total)}</td><td>${fmtInt(r.done)}</td><td>${fmtInt(r.open)}</td><td>${pct(r.done, r.total)}%</td></tr>`).join('') +
+      '</tbody></table>';
 
     $('staff-main').setAttribute('href', '#patients?staff=1' + siteQ());
     const staffAll = sitePatients().filter(p => p.reason);
@@ -1283,8 +1334,12 @@
     $('staff-n').textContent = fmtInt(N);
     $('reasons').innerHTML = REASONS.map(r => {
       const n = staffAll.filter(p => p.reason === r).length;
-      return `<li><a href="#patients?reason=${encodeURIComponent(r)}${siteQ()}"><span>${r}</span><b>${n}</b></a></li>`;
+      return `<li><a href="#patients?reason=${encodeURIComponent(r)}${siteQ()}"><span>${r}${r === REASONS[0] ? ' <i class="r-sub">(last 90 days)</i>' : ''}</span><b>${n}</b></a></li>`;
     }).join('');
+    // Most urgent subset: renewal due within 30 days (a subset of the total above, not a fourth reason).
+    const soon = staffAll.filter(p => p.bucket === '30').length;
+    $('staff-soon').setAttribute('href', '#patients?staff=1&bucket=30' + siteQ());
+    $('staff-soon').innerHTML = `<span class="ss-flag" aria-hidden="true">⚑</span><span><b>${fmtInt(soon)}</b> of these have a renewal due within 30 days</span><span class="ss-go">View list →</span>`;
     const prev = N - newCount + resolved;
     const backlog = [-41, -37, -33, -30, -26, -21, -17, -13, -9, -4, 0].map(d => prev + d).concat(N);
     $('backlog').innerHTML = `<span>Backlog, last 12 weeks</span>${sparkline(backlog, 120, 28)}` +
@@ -1313,12 +1368,14 @@
     if (f.reason) parts.push('Needs staff intervention: ' + f.reason.toLowerCase());
     else if (f.staff) parts.push(f.bucket ? 'needs staff' : 'Patients who need staff intervention');
     if (f.newOnly) parts.push('Newly need staff since your last visit (Nov 23)');
-    if (f.status !== undefined) parts.push(f.bucket ? STATUSES[f.status].toLowerCase() : `Outreach status: ${STATUSES[f.status]}`);
-    return parts.join(' · ') || 'All patients with renewals in the next 90 days';
+    if (f.status !== undefined) parts.push(parts.length ? STATUSES[f.status].toLowerCase() : `Outreach status: ${STATUSES[f.status]}`);
+    if (f.lang) parts.push(parts.length ? f.lang + ' speakers' : `${f.lang}-speaking patients`);
+    return parts.join(' · ') || 'All patients: renewals in the next 90 days and lapsed coverage in the last 90 days';
   }
   function inScope(p) {
     const f = list.f;
     if (f.site !== undefined && p.site !== SITES[f.site]) return false;
+    if (f.lang && p.lang !== f.lang) return false;
     if (f.bucket && p.bucket !== f.bucket) return false;
     if (f.staff && !p.reason) return false;
     if (f.reason && p.reason !== f.reason) return false;
@@ -1341,20 +1398,71 @@
 
   function openList(params) {
     const f = {};
-    if (params.get('bucket')) f.bucket = params.get('bucket');
-    if (params.has('status')) f.status = +params.get('status');
+    if (['30', '60', '90', 'lapsed'].includes(params.get('bucket'))) f.bucket = params.get('bucket');
+    if (params.has('status') && STATUSES[+params.get('status')]) f.status = +params.get('status');
     if (params.get('staff')) f.staff = true;
-    if (params.get('reason')) f.reason = params.get('reason');
+    if (REASONS.includes(params.get('reason'))) f.reason = params.get('reason');
     if (params.get('new')) f.newOnly = true;
     if (params.has('site') && SITES[+params.get('site')]) f.site = +params.get('site');
+    if (LANGS.includes(params.get('lang'))) f.lang = params.get('lang');
     Object.assign(list, { f, q: '', includeDone: false, sortKey: 'days', sortDir: 1, page: 0 });
     $('wl-search').value = '';
     $('wl-done').checked = false;
+    applyListFilters(false);
+    renderListHead();
+  }
+
+  /* Filter bar: every list opens with the filters from the link that was clicked, and any of them can be changed here. */
+  const LANGS = ['English', 'Spanish', 'Vietnamese', 'Tagalog', 'Other'];
+  const opt = (v, t) => `<option value="${v}">${t}</option>`;
+  function fillFilterOptions() {
+    $('lf-bucket').innerHTML = opt('', 'All (next 90 days + lapsed)') +
+      opt('30', 'Next 30 days') + opt('60', '31–60 days') + opt('90', '61–90 days') + opt('lapsed', 'Lapsed coverage (last 90 days)');
+    $('lf-status').innerHTML = opt('', 'All statuses') + STATUSES.map((s, i) => opt(i, s)).join('');
+    $('lf-staff').innerHTML = opt('', 'All patients') + opt('any', 'Any reason') + REASONS.map(r => opt(r, r)).join('');
+    $('lf-site').innerHTML = opt('', 'All sites') + SITES.map((s, i) => opt(i, s)).join('');
+    $('lf-lang').innerHTML = opt('', 'All languages') + LANGS.map(l => opt(l, l)).join('');
+  }
+  function listQuery(f) {
+    const q = new URLSearchParams();
+    if (f.bucket) q.set('bucket', f.bucket);
+    if (f.status !== undefined) q.set('status', f.status);
+    if (f.reason) q.set('reason', f.reason); else if (f.staff) q.set('staff', 1);
+    if (f.newOnly) q.set('new', 1);
+    if (f.site !== undefined) q.set('site', f.site);
+    if (f.lang) q.set('lang', f.lang);
+    return q.toString();
+  }
+  function syncFilterUI() {
+    const f = list.f;
+    const vals = {
+      'lf-bucket': f.bucket || '', 'lf-status': f.status !== undefined ? String(f.status) : '',
+      'lf-staff': f.reason || (f.staff ? 'any' : ''), 'lf-site': f.site !== undefined ? String(f.site) : '', 'lf-lang': f.lang || ''
+    };
+    Object.entries(vals).forEach(([id, v]) => { $(id).value = v; $(id).classList.toggle('on', v !== ''); });
+    $('lf-new').checked = !!f.newOnly;
+    $('lf-clear').disabled = !listQuery(f);
+  }
+  function readFilterUI() {
+    const f = {}, v = id => $(id).value;
+    if (v('lf-bucket')) f.bucket = v('lf-bucket');
+    if (v('lf-status') !== '') f.status = +v('lf-status');
+    if (v('lf-staff') === 'any') f.staff = true; else if (v('lf-staff')) { f.staff = true; f.reason = v('lf-staff'); }
+    if (v('lf-site') !== '') f.site = +v('lf-site');
+    if (v('lf-lang')) f.lang = v('lf-lang');
+    if ($('lf-new').checked) f.newOnly = true;
+    return f;
+  }
+  // Re-render for the current filters. updateUrl keeps the link shareable without adding a history entry.
+  function applyListFilters(updateUrl) {
+    const f = list.f;
+    list.page = 0;
     const scoped = patients.filter(inScope);
     $('done-wrap').hidden = f.status !== undefined || !scoped.some(p => p.status === DONE);
     $('list-title').textContent = describe(f);
     document.title = describe(f) + ' · Patient list (illustrative data)';
-    renderListHead();
+    if (updateUrl) history.replaceState(null, '', '#patients' + (listQuery(f) ? '?' + listQuery(f) : ''));
+    syncFilterUI();
     renderListTable();
   }
 
@@ -1429,9 +1537,12 @@
       else if (t.id === 'pg-prev') { list.page = Math.max(0, list.page - 1); renderListTable(); }
       else if (t.id === 'pg-next') { list.page += 1; renderListTable(); }
       else if (t.id === 'list-export') exportCsv();
+      else if (t.id === 'lf-clear') { list.f = {}; applyListFilters(true); }
       else if (t.id === 'list-back') { if (fromMgr) history.back(); else location.hash = '#manager'; }
     });
     $('wl-done').addEventListener('change', e => { list.includeDone = e.target.checked; list.page = 0; renderListTable(); });
+    fillFilterOptions();
+    document.querySelector('.wl-filters').addEventListener('change', () => { list.f = readFilterUI(); applyListFilters(true); });
     let timer;
     $('wl-search').addEventListener('input', e => {
       clearTimeout(timer);
@@ -1630,6 +1741,12 @@
   }
 
   function initMgr() {
+    $('due-vt').addEventListener('click', e => {
+      const showTable = $('due-table').hidden;
+      $('due-table').hidden = !showTable; $('due-row').hidden = showTable;
+      e.currentTarget.textContent = showTable ? 'Chart' : 'Table';
+      e.currentTarget.setAttribute('aria-pressed', String(showTable));
+    });
     $('m-site').addEventListener('change', e => {
       mgrState.site = +e.target.value;
       fstate.site = mgrState.site;
@@ -1740,6 +1857,7 @@
       b.title = `Available once the clinic has ${b.dataset.range} months with PointCare`;
     }
   });
+  setRange('6');   // the dashboard opens on the last 6 months
 
   /* Download PDF = print the current view: landscape, controls hidden, method note expanded. */
   let methodWasOpen = null;   // null = not currently printing
